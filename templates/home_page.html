@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nita's Clinic</title>
+<style>
+  body {
+    margin:0; font-family: Arial, sans-serif; background:#f7f5ff; color:#4a4a6a; scroll-behavior: smooth;
+  }
+  header {
+    position: fixed; top: 0; width: 100%; background: white; box-shadow: 0 2px 8px rgba(156,136,255,0.3); padding: 18px 40px; z-index: 100;
+  }
+  header nav a {
+    color:#4a4a6a; margin-right:25px; text-decoration:none; font-weight:600;
+  }
+  header nav a.button-primary {
+    background:#9c88ff; color:white; padding:8px 18px; border-radius:6px; font-weight:700;
+  }
+  header nav a.button-secondary {
+    color:#9c88ff; border: 2px solid #9c88ff; padding:6px 16px; border-radius:6px; font-weight:700;
+  }
+
+  /* Fade-in animation */
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+  }
+  .fade-in-section.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Sticky scroll buttons */
+  #scrollButtons {
+    position: fixed;
+    right: 20px;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 200;
+  }
+  #scrollButtons button {
+    background: #9c88ff;
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(156,136,255,0.5);
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+  }
+  #scrollButtons button:hover {
+    background-color: #7a63d9;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navigation Bar with Custom Logo -->
+  <header>
+    <div style="max-width:1200px; margin:auto; display:flex; justify-content:space-between; align-items:center;">
+      <div style="display:flex; align-items:center; gap:12px; cursor:pointer;" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <!-- Custom "N" logo -->
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 3px #9c88ff);">
+          <circle cx="32" cy="32" r="30" stroke="#9c88ff" stroke-width="4"/>
+          <path d="M20 44V20L44 44V20" stroke="#9c88ff" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <h1 style="color:#9c88ff; font-weight:700; font-size:24px; margin:0;">Nita's Clinic</h1>
+      </div>
+      <nav>
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#faqs" class="nav-link">FAQs</a>
+        <a href="#blog" class="nav-link">Health Tips</a>
+        <a href="{{ url_for('gb_page') }}" class="button-primary">Search Genotype/Blood Group</a>
+        <a href="{{ url_for ('signup_page') }}" class="button-secondary">Sign Up</a>
+        <a href="{{ url_for('login_page') }}" class="button-primary">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="fade-in-section" style="margin-top:72px; position:relative; height:600px; background:url('/static/images/image1.jpg') no-repeat center center; background-size:cover;">
+    <div style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; justify-content:center; align-items:center; text-align:center; padding:20px;">
+      <div style="color:#fff; max-width:700px;">
+        <h2 style="font-size:48px; font-weight:700; margin-bottom:15px; line-height:1.1; text-shadow:
+          -1px -1px 0 #000,
+           1px -1px 0 #000,
+          -1px  1px 0 #000,
+           1px  1px 0 #000;">
+          World-Class Care, Closer to You
+        </h2>
+        <p style="font-size:20px; margin-bottom:30px; line-height:1.5; text-shadow:
+          -1px -1px 0 #000,
+           1px -1px 0 #000,
+          -1px  1px 0 #000,
+           1px  1px 0 #000;">
+          Delivering compassionate, expert healthcare tailored to your needs. Book your appointment or submit your medical info today.
+        </p>
+        <a href="{{ url_for('med_info_page') }}" style="background:#fff; color:#9c88ff; font-weight:700; padding:15px 40px; border-radius:30px; text-decoration:none; font-size:18px; box-shadow: 0 5px 15px rgba(156,136,255,0.5);">Submit Medical Info</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- About Us / Why Choose Us -->
+  <section id="about" class="fade-in-section" style="max-width:1100px; margin:60px auto 40px auto; padding:0 20px; display:flex; flex-wrap:wrap; align-items:center; gap:40px;">
+    <div style="flex:1 1 400px;">
+      <h2 style="color:#9c88ff; font-weight:700; font-size:36px; margin-bottom:20px;">Why Choose Nita's Clinic?</h2>
+      <p style="font-size:18px; line-height:1.6; color:#5a5a7a;">
+        At Nita's Clinic, your health is our mission. We blend cutting-edge medical expertise with compassionate care, ensuring you feel safe, informed, and empowered at every step of your journey. Our team of specialists works seamlessly to deliver personalized treatment plans tailored just for you.
+      </p>
+      <ul style="margin-top:25px; color:#5a5a7a; font-size:16px; list-style-type: disc; padding-left:20px;">
+        <li>Top-rated certified healthcare professionals</li>
+        <li>State-of-the-art facilities & equipment</li>
+        <li>Holistic and patient-centered approach</li>
+        <li>Fast appointment scheduling & follow-up care</li>
+      </ul>
+    </div>
+    <div style="flex:1 1 400px;">
+      <img src="{{ url_for('static', filename='images/image2.jpg') }}" alt="Image 2" style="width:100%; border-radius:12px; box-shadow:0 10px 20px rgba(156,136,255,0.2);" />
+    </div>
+  </section>
+
+  <!-- Certifications, Licenses & Affiliations -->
+  <section class="fade-in-section" style="background:#eae6ff; padding:40px 20px;">
+    <div style="max-width:1100px; margin:auto; text-align:center;">
+      <h2 style="color:#9c88ff; font-weight:700; font-size:32px; margin-bottom:30px;">Certifications & Affiliations</h2>
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:50px; align-items:center;">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/ISO_logo.svg/1200px-ISO_logo.svg.png" alt="ISO Certified" style="height:60px; filter: grayscale(0.1);" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Joint_Commission_logo.svg/1280px-Joint_Commission_logo.svg.png" alt="Joint Commission" style="height:60px;" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/World_Health_Organization_logo.svg/1280px-World_Health_Organization_logo.svg.png" alt="WHO Affiliation" style="height:60px; filter: grayscale(0.2);" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/American_Medical_Association_logo.svg/1200px-American_Medical_Association_logo.svg.png" alt="AMA Membership" style="height:60px;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="fade-in-section" style="max-width:1100px; margin:60px auto 40px auto; padding:0 20px;">
+    <h2 style="color:#9c88ff; font-weight:700; font-size:36px; margin-bottom:30px; text-align:center;">Our Medical Services</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px;">
+
+      <!-- Service 1 -->
+      <div style="width:320px; background:white; border-radius:12px; box-shadow:0 6px 16px rgba(156,136,255,0.15); overflow:hidden; cursor:pointer;" onclick="window.location.href='services/general-consultation.html'">
+        <img src="{{ url_for('static', filename='images/image3.jpg') }}" alt="Image 3" style="width:100%; height:200px; object-fit:cover;" />
+        <div style="padding:20px;">
+          <h3 style="color:#6f49e3; margin-bottom:12px;">General Consultation</h3>
+          <p style="color:#5a5a7a; font-size:15px; line-height:1.5;">
+            Comprehensive health assessments to identify and manage common illnesses and chronic conditions.
+          </p>
+          <a href="services/general-consultation.html" style="color:#9c88ff; font-weight:600; text-decoration:none; display:inline-block; margin-top:12px;">Learn More &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div style="width:320px; background:white; border-radius:12px; box-shadow:0 6px 16px rgba(156,136,255,0.15); overflow:hidden; cursor:pointer;" onclick="window.location.href='services/lab-testing.html'">
+        <img src="{{ url_for('static', filename='images/image4.jpg') }}" alt="Image 4" style="width:100%; height:200px; object-fit:cover;" />
+        <div style="padding:20px;">
+          <h3 style="color:#6f49e3; margin-bottom:12px;">Lab Testing</h3>
+          <p style="color:#5a5a7a; font-size:15px; line-height:1.5;">
+            Fast and reliable blood tests, screenings, and diagnostics with accurate results.
+          </p>
+          <a href="services/lab-testing.html" style="color:#9c88ff; font-weight:600; text-decoration:none; display:inline-block; margin-top:12px;">Learn More &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div style="width:320px; background:white; border-radius:12px; box-shadow:0 6px 16px rgba(156,136,255,0.15); overflow:hidden; cursor:pointer;" onclick="window.location.href='services/specialist-care.html'">
+        <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=400&q=80" alt="Specialist Care" style="width:100%; height:200px; object-fit:cover;" />
+        <div style="padding:20px;">
+          <h3 style="color:#6f49e3; margin-bottom:12px;">Specialist Care</h3>
+          <p style="color:#5a5a7a; font-size:15px; line-height:1.5;">
+            Consultations with cardiologists, dermatologists, endocrinologists, and other specialists.
+          </p>
+          <a href="services/specialist-care.html" style="color:#9c88ff; font-weight:600; text-decoration:none; display:inline-block; margin-top:12px;">Learn More &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div style="width:320px; background:white; border-radius:12px; box-shadow:0 6px 16px rgba(156,136,255,0.15); overflow:hidden; cursor:pointer;" onclick="window.location.href='services/mental-health.html'">
+        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=400&q=80" alt="Mental Health" style="width:100%; height:200px; object-fit:cover;" />
+        <div style="padding:20px;">
+          <h3 style="color:#6f49e3; margin-bottom:12px;">Mental Health Services</h3>
+          <p style="color:#5a5a7a; font-size:15px; line-height:1.5;">
+            Counseling, therapy, and support groups to help manage stress, anxiety, and depression.
+          </p>
+          <a href="services/mental-health.html" style="color:#9c88ff; font-weight:600; text-decoration:none; display:inline-block; margin-top:12px;">Learn More &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Service 5 -->
+      <div style="width:320px; background:white; border-radius:12px; box-shadow:0 6px 16px rgba(156,136,255,0.15); overflow:hidden; cursor:pointer;" onclick="window.location.href='services/physical-therapy.html'">
+        <img src="{{ url_for('static', filename='images/image5.jpg') }}" alt="Image 5" style="width:100%; height:200px; object-fit:cover;" />
+        <div style="padding:20px;">
+          <h3 style="color:#6f49e3; margin-bottom:12px;">Physical Therapy</h3>
+          <p style="color:#5a5a7a; font-size:15px; line-height:1.5;">
+            Personalized rehabilitation programs for injury recovery and improved mobility.
+          </p>
+          <a href="services/physical-therapy.html" style="color:#9c88ff; font-weight:600; text-decoration:none; display:inline-block; margin-top:12px;">Learn More &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faqs" class="fade-in-section" style="max-width:900px; margin:60px auto 40px auto; padding:0 20px;">
+    <h2 style="color:#9c88ff; font-weight:700; font-size:36px; margin-bottom:30px; text-align:center;">Frequently Asked Questions</h2>
+
+    <div style="margin-bottom:20px;">
+      <h3 style="color:#6f49e3; font-size:20px; margin-bottom:8px;">How can I book an appointment?</h3>
+      <p style="color:#5a5a7a;">You can book an appointment by clicking the “Submit Medical Info” button on our homepage or calling our clinic directly.</p>
+    </div>
+    <div style="margin-bottom:20px;">
+      <h3 style="color:#6f49e3; font-size:20px; margin-bottom:8px;">Do you accept insurance?</h3>
+      <p style="color:#5a5a7a;">Yes, we accept most major insurance providers. Please contact us to verify your insurance plan.</p>
+    </div>
+    <div style="margin-bottom:20px;">
+      <h3 style="color:#6f49e3; font-size:20px; margin-bottom:8px;">Can I access my medical records online?</h3>
+      <p style="color:#5a5a7a;">Yes, patients have secure access to their medical records through our patient portal.</p>
+    </div>
+    <div style="margin-bottom:20px;">
+      <h3 style="color:#6f49e3; font-size:20px; margin-bottom:8px;">What are your clinic hours?</h3>
+      <p style="color:#5a5a7a;">We are open Monday to Friday from 8:00 AM to 6:00 PM, and Saturdays from 9:00 AM to 2:00 PM.</p>
+    </div>
+  </section>
+
+  <!-- Blog / Health Tips -->
+  <section id="blog" class="fade-in-section" style="background:#eae6ff; padding:50px 20px;">
+    <div style="max-width:1100px; margin:auto;">
+      <h2 style="color:#9c88ff; font-weight:700; font-size:36px; margin-bottom:40px; text-align:center;">Health Tips & Blog</h2>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px;">
+
+        <!-- Blog post 1 -->
+        <article style="width:320px; background:white; border-radius:12px; box-shadow:0 6px 16px rgba(156,136,255,0.15); overflow:hidden; cursor:pointer;" onclick="window.location.href='blog/staying-hydrated.html'">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Staying Hydrated" style="width:100%; height:200px; object-fit:cover;" />
+          <div style="padding:20px;">
+            <h3 style="color:#6f49e3; margin-bottom:12px;">The Importance of Staying Hydrated</h3>
+            <p style="color:#5a5a7a; font-size:15px; line-height:1.5;">Drinking enough water daily improves energy, skin health, and overall well-being.</p>
+            <a href="blog/staying-hydrated.html" style="color:#9c88ff; font-weight:600; text-decoration:none; display:inline-block; margin-top:12px;">Read More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Blog post 2 -->
+        <article style="width:320px; background:white; border-radius:12px; box-shadow:0 6px 16px rgba(156,136,255,0.15); overflow:hidden; cursor:pointer;" onclick="window.location.href='blog/managing-stress.html'">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" alt="Managing Stress" style="width:100%; height:200px; object-fit:cover;" />
+          <div style="padding:20px;">
+            <h3 style="color:#6f49e3; margin-bottom:12px;">Managing Stress Effectively</h3>
+            <p style="color:#5a5a7a; font-size:15px; line-height:1.5;">Tips and techniques to reduce anxiety and improve mental well-being.</p>
+            <a href="blog/managing-stress.html" style="color:#9c88ff; font-weight:600; text-decoration:none; display:inline-block; margin-top:12px;">Read More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Blog post 3 -->
+        <article style="width:320px; background:white; border-radius:12px; box-shadow:0 6px 16px rgba(156,136,255,0.15); overflow:hidden; cursor:pointer;" onclick="window.location.href='blog/healthy-eating.html'">
+          <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=400&q=80" alt="Healthy Eating" style="width:100%; height:200px; object-fit:cover;" />
+          <div style="padding:20px;">
+            <h3 style="color:#6f49e3; margin-bottom:12px;">Healthy Eating Habits</h3>
+            <p style="color:#5a5a7a; font-size:15px; line-height:1.5;">Simple steps to improve your diet and boost your immune system.</p>
+            <a href="blog/healthy-eating.html" style="color:#9c88ff; font-weight:600; text-decoration:none; display:inline-block; margin-top:12px;">Read More &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background:#9c88ff; color:white; text-align:center; padding:30px 20px;">
+    <p style="margin:0; font-weight:600;">&copy; 2025 Nita's Clinic. All rights reserved.</p>
+    <p style="margin-top:10px;">456 Wellness Blvd, Lagos, Nigeria | +234 800 654 3210</p>
+  </footer>
+
+  <!-- Sticky Scroll Buttons -->
+  <div id="scrollButtons">
+    <button id="scrollUp" title="Scroll to Top">&#9650;</button>
+    <button id="scrollDown" title="Scroll to Bottom">&#9660;</button>
+  </div>
+
+<script>
+  // Fade-in on scroll
+  const faders = document.querySelectorAll('.fade-in-section');
+  const appearOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px"
+  };
+  const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      appearOnScroll.unobserve(entry.target);
+    });
+  }, appearOptions);
+
+  faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a.nav-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      const targetElement = document.getElementById(targetId);
+      if(targetElement){
+        targetElement.scrollIntoView({behavior: 'smooth'});
+      }
+    });
+  });
+
+  // Scroll buttons functionality
+  const scrollUpBtn = document.getElementById('scrollUp');
+  const scrollDownBtn = document.getElementById('scrollDown');
+
+  scrollUpBtn.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  scrollDownBtn.addEventListener('click', () => {
+    window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+  });
+</script>
+
+</body>
+</html>

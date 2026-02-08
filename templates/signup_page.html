@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign Up - Nita's Clinic</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f5ff;
+    color: #4a4a6a;
+    overflow-x: hidden;
+  }
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: white;
+    box-shadow: 0 2px 8px rgba(156,136,255,0.3);
+    padding: 18px 40px;
+    z-index: 100;
+  }
+  header .container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  header .logo svg circle {
+    stroke: #9c88ff;
+    stroke-width: 4;
+  }
+  header .logo svg path {
+    stroke: #9c88ff;
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+  header h1 {
+    color: #9c88ff;
+    font-weight: 700;
+    font-size: 24px;
+    margin: 0;
+  }
+  nav a {
+    color: #4a4a6a;
+    margin-right: 25px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  nav a.cta {
+    background: #9c88ff;
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  nav a.signup {
+    color: #9c88ff !important;
+    border: 2px solid #9c88ff;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    margin-right: 12px;
+  }
+
+  main {
+    margin-top: 100px;
+    max-width: 400px;
+    background: white;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 10px 30px rgba(156,136,255,0.15);
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+  }
+  main h2 {
+    color: #9c88ff;
+    font-weight: 700;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    padding: 15px 18px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+    outline-color: #9c88ff;
+    transition: border-color 0.3s;
+  }
+  input::placeholder {
+    color: #aaa;
+    font-weight: 500;
+  }
+  input:focus {
+    border-color: #9c88ff;
+  }
+  button {
+    background: #9c88ff;
+    color: white;
+    padding: 15px;
+    font-weight: 700;
+    border-radius: 12px;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(156,136,255,0.4);
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #7a62e0;
+  }
+      /* Flash message style */
+  .flash-messages li {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    list-style: none;
+}
+
+.flash-messages .success {
+  background-color: #e6ffed;
+  color: #1e8e3e;
+  border-left: 6px solid #1e8e3e;
+}
+
+.flash-messages .danger {
+  background-color: #ffe7e7;
+  color: #d8000c;
+  border-left: 6px solid #d8000c;
+}
+
+  .footer-text {
+    margin-top: 25px;
+    text-align: center;
+    color: #5a5a7a;
+    font-size: 14px;
+  }
+  .footer-text a {
+    color: #9c88ff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .footer-text a:hover {
+    text-decoration: underline;
+  }
+
+  /* Fade-in Animation */
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Sticky Scroll Buttons */
+  #scrollUpBtn, #scrollDownBtn {
+    position: fixed;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    background: #9c88ff;
+    color: white;
+    border-radius: 50%;
+    box-shadow: 0 6px 18px rgba(156,136,255,0.5);
+    font-size: 26px;
+    line-height: 48px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    z-index: 150;
+    transition: background-color 0.3s ease;
+  }
+  #scrollUpBtn:hover, #scrollDownBtn:hover {
+    background: #7a62e0;
+  }
+  #scrollUpBtn {
+    bottom: 80px;
+  }
+  #scrollDownBtn {
+    bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo" onclick="window.location.href='/'">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 3px #9c88ff);">
+        <circle cx="32" cy="32" r="30" />
+        <path d="M20 44V20L44 44V20" />
+      </svg>
+      <h1>Nita's Clinic</h1>
+    </div>
+    <nav>
+      <a href="{{ url_for('home_page') }}" class="home">Home</a>
+      <a href="{{ url_for('login_page') }}" class="cta">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h2>Create Your Account</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flash-messages">
+      {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+  <form id="signupForm" action="#" method="POST" onsubmit="return validateSignup()">
+    <input type="text" name="fullname" placeholder="Full Name" required autocomplete="name" />
+    <input type="email" name="email" placeholder="Email Address" required autocomplete="email" />
+    <input type="password" id="password" name="password" placeholder="Password" required autocomplete="new-password" />
+    <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm Password" required autocomplete="new-password" />
+    <button type="submit">Sign Up</button>
+  </form>
+  <p class="footer-text">Already have an account? <a href="{{ url_for('login_page') }}">Login here</a></p>
+</main>
+
+<!-- Sticky Scroll Buttons -->
+<div id="scrollUpBtn" title="Scroll Up">&#9650;</div>
+<div id="scrollDownBtn" title="Scroll Down">&#9660;</div>
+
+<script>
+  // Fade in main on load
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('main').style.opacity = '1';
+  });
+
+  // Scroll up/down buttons
+  const scrollUpBtn = document.getElementById('scrollUpBtn');
+  const scrollDownBtn = document.getElementById('scrollDownBtn');
+
+  scrollUpBtn.addEventListener('click', () => {

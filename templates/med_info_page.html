@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical Info - Nita's Clinic</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f5ff;
+      color: #4a4a6a;
+      overflow-x: hidden;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: white;
+      box-shadow: 0 2px 8px rgba(156,136,255,0.3);
+      padding: 18px 40px;
+      z-index: 100;
+    }
+    header .container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    header .logo svg circle {
+    stroke: #9c88ff;
+    stroke-width: 4;
+  }
+  header .logo svg path {
+    stroke: #9c88ff;
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+    header h1 {
+      color: #9c88ff;
+      font-weight: 700;
+      font-size: 24px;
+      margin: 0;
+    }
+    nav a {
+      color: #4a4a6a;
+      margin-right: 25px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    nav a.cta {
+    background: #9c88ff;
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  nav a.signup {
+    color: #9c88ff !important;
+    border: 2px solid #9c88ff;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    margin-right: 12px;
+  }
+
+    main {
+      margin-top: 120px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      background: white;
+      border-radius: 16px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(156,136,255,0.15);
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+    }
+    main h2 {
+      color: #9c88ff;
+      font-weight: 700;
+      font-size: 28px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    input, select, textarea {
+      padding: 14px 16px;
+      font-size: 15px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      outline-color: #9c88ff;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #9c88ff;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    button {
+      background: #9c88ff;
+      color: white;
+      padding: 15px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(156,136,255,0.4);
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #7a62e0;
+    }
+
+    /* Flash message style */
+  .flash-messages li {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    list-style: none;
+}
+
+.flash-messages .success {
+  background-color: #e6ffed;
+  color: #1e8e3e;
+  border-left: 6px solid #1e8e3e;
+}
+
+.flash-messages .danger {
+  background-color: #ffe7e7;
+  color: #d8000c;
+  border-left: 6px solid #d8000c;
+}
+
+
+    /* Fade-in Animation */
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Scroll Buttons */
+    #scrollUpBtn, #scrollDownBtn {
+      position: fixed;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      background: #9c88ff;
+      color: white;
+      border-radius: 50%;
+      box-shadow: 0 6px 18px rgba(156,136,255,0.5);
+      font-size: 26px;
+      line-height: 48px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      z-index: 150;
+      transition: background-color 0.3s ease;
+    }
+    #scrollUpBtn:hover, #scrollDownBtn:hover {
+      background: #7a62e0;
+    }
+    #scrollUpBtn {
+      bottom: 80px;
+    }
+    #scrollDownBtn {
+      bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo" onclick="window.location.href='/'">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 3px #9c88ff);">
+        <circle cx="32" cy="32" r="30" />
+        <path d="M20 44V20L44 44V20" />
+      </svg>
+      <h1>Nita's Clinic</h1>
+    </div>
+    <nav>
+      <a href="{{ url_for('home_page') }}">Home</a>
+      <a href="{{ url_for('login_page') }}" class="cta">Login</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h2>Submit Medical Information</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flash-messages">
+      {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+
+  <form method="POST">
+    <input type="text" name="fullname" placeholder="Full Name" required />
+    <input type="number" name="age" placeholder="Age" required min="0" />
+    <select name="gender" required>
+      <option value="" disabled selected>Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+      <option value="Other">Other</option>
+    </select>
+    <input type="number" name="phone_no" placeholder="Phone Number" max="11" />
+    <select name="genotype" required>
+      <option value="" disabled selected>Select Genotype</option>
+      <option value="AA">AA</option>
+      <option value="AS">AS</option>
+      <option value="SS">SS</option>
+      <option value="AC">AC</option>
+      <option value="SC">SC</option>
+    </select>
+    <select name="blood_group" required>
+      <option value="" disabled selected>Select Blood Group</option>
+      <option value="A+">A+</option>
+      <option value="A-">A-</option>
+      <option value="B+">B+</option>
+      <option value="B-">B-</option>
+      <option value="AB+">AB+</option>
+      <option value="AB-">AB-</option>
+      <option value="O+">O+</option>
+      <option value="O-">O-</option>
+    </select>
+    <input type="text" name="allergies" placeholder="Known Allergies (if any)" />
+    <textarea name="med_history" placeholder="Brief Medical History (if any)"></textarea>
+    <button type="submit">Submit Info</button>
+  </form>
+</main>
+
+<!-- Scroll Buttons -->
+<div id="scrollUpBtn" title="Scroll Up">&#9650;</div>
+<div id="scrollDownBtn" title="Scroll Down">&#9660;</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('main').style.opacity = '1';
+  });
+
+  const scrollUpBtn = document.getElementById('scrollUpBtn');
+  const scrollDownBtn = document.getElementById('scrollDownBtn');
+
+  scrollUpBtn.addEventListener('click', () => {
+    window.scrollBy({ top: -100, behavior: 'smooth' });
+  });
+
+  scrollDownBtn.addEventListener('click', () => {
+    window.scrollBy({ top: 100, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

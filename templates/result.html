@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search Results</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f5ff;
+      color: #4a4a6a;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: white;
+      box-shadow: 0 2px 8px rgba(156,136,255,0.3);
+      padding: 18px 40px;
+      z-index: 100;
+    }
+
+    header .container {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    header .logo svg circle {
+      stroke: #9c88ff;
+      stroke-width: 4;
+    }
+
+    header .logo svg path {
+      stroke: #9c88ff;
+      stroke-width: 4;
+      stroke-linejoin: round;
+    }
+
+    header h1 {
+      color: #9c88ff;
+      font-weight: 700;
+      font-size: 24px;
+      margin: 0;
+    }
+
+    nav a {
+      color: #4a4a6a;
+      margin-right: 25px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a.search {
+      color: #9c88ff !important;
+      border: 2px solid #9c88ff;
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    main {
+      margin-top: 120px;
+      max-width: 700px;
+      background: white;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 16px;
+      padding: 40px 30px;
+      box-shadow: 0 10px 30px rgba(156,136,255,0.15);
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #9c88ff;
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .result-card {
+      background: #eeeaff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(156,136,255,0.2);
+    }
+
+    .result-card p {
+      margin: 6px 0;
+      font-weight: 500;
+    }
+
+    .no-result {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      color: #9c88ff;
+    }
+
+    a.back-link {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #9c88ff;
+      font-weight: bold;
+    }
+
+    a.back-link:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    #scrollUpBtn, #scrollDownBtn {
+      position: fixed;
+      right: 20px;
+      width: 48px;
+      height: 48px;
+      background: #9c88ff;
+      color: white;
+      border-radius: 50%;
+      box-shadow: 0 6px 18px rgba(156,136,255,0.5);
+      font-size: 26px;
+      line-height: 48px;
+      text-align: center;
+      cursor: pointer;
+      z-index: 150;
+    }
+
+    #scrollUpBtn {
+      bottom: 80px;
+    }
+
+    #scrollDownBtn {
+      bottom: 20px;
+    }
+
+    #scrollUpBtn:hover, #scrollDownBtn:hover {
+      background: #7a62e0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo" onclick="window.location.href='/'">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 3px #9c88ff);">
+        <circle cx="32" cy="32" r="30" />
+        <path d="M20 44V20L44 44V20" />
+      </svg>
+      <h1>Nita's Clinic</h1>
+    </div>
+    <nav>
+      <a href="{{ url_for('home_page') }}">Home</a>
+      <a href="{{ url_for('signup_page') }}" class="search">Sign Up</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h2>Search Results</h2>
+
+  {% if result %}
+    {% for entry in result %}
+      <div class="result-card">
+        <p><strong>Name:</strong> {{ entry.fullname }}</p>
+        <p><strong>Age:</strong> {{ entry.age }}</p>
+        <p><strong>Gender:</strong> {{ entry.gender }}</p>
+         <p><strong>Phone_no:</strong> {{ entry.phone_no }}</p>
+        <p><strong>Genotype:</strong> {{ entry.genotype }}</p>
+        <p><strong>Blood Group:</strong> {{ entry.blood_group }}</p>
+        <p><strong>Allergies:</strong> {{ entry.allergies }}</p>
+        <p><strong>Medical History:</strong> {{ entry.med_history }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="no-result">No results found.</p>
+  {% endif %}
+
+  <a href="{{ url_for('gb_page') }}" class="back-link">← Back to Search</a>
+</main>
+
+<!-- Scroll Buttons -->
+<div id="scrollUpBtn" title="Scroll Up">&#9650;</div>
+<div id="scrollDownBtn" title="Scroll Down">&#9660;</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('main').style.opacity = '1';
+  });
+
+  const scrollUpBtn = document.getElementById('scrollUpBtn');
+  const scrollDownBtn = document.getElementById('scrollDownBtn');
+
+  scrollUpBtn.addEventListener('click', () => {
+    window.scrollBy({ top: -100, behavior: 'smooth' });
+  });
+
+  scrollDownBtn.addEventListener('click', () => {
+    window.scrollBy({ top: 100, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
